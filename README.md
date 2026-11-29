@@ -10,6 +10,8 @@ Local Vietnamese text-to-speech web app powered by **VieNeu-TTS v3 Turbo** (`vie
 
 ## Setup
 
+If uv isn't on PATH, use python -m uv ....
+
 ```bash
 uv sync
 ```
@@ -24,10 +26,10 @@ If `uv` is not on your PATH (e.g. it was installed with `python -m pip install u
 uv run vieneu-web
 ```
 
-Open **http://127.0.0.1:7860**.
+Open **http://127.0.0.1:7860**. If Windows has reserved that port, override it: `GRADIO_SERVER_PORT=7861 uv run vieneu-web` (PowerShell: `$env:GRADIO_SERVER_PORT=7861; uv run vieneu-web`).
 
 1. Type Vietnamese text — English words, numbers, dates and times are accepted and normalized automatically.
-2. Pick a voice from the dropdown (default: `Minh Quân`; the full preset list comes from `tts.list_preset_voices()`).
+2. Pick a voice from the dropdown. The list comes from `tts.list_preset_voices()`; it changes between SDK versions (`vieneu==3.8.5` starts with `Adam bữa`).
 3. Leave temperature at ~`0.8` for the most stable output.
 4. Click **Tạo giọng nói**. The audio plays in the browser and can be downloaded; the WAV is also saved under `outputs/`.
 

@@ -1,6 +1,7 @@
 """Local Gradio web UI, launched by ``uv run vieneu-web``."""
 from __future__ import annotations
 
+import os
 import uuid
 from pathlib import Path
 
@@ -51,7 +52,8 @@ def main() -> None:
             outputs=[audio_out, chunks_out],
         )
 
-    demo.launch(server_name="127.0.0.1", server_port=7860)
+    port = int(os.environ.get("GRADIO_SERVER_PORT", "7860"))
+    demo.launch(server_name="127.0.0.1", server_port=port)
 
 
 if __name__ == "__main__":

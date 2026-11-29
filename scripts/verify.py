@@ -29,7 +29,7 @@ def main() -> None:
         assert info.samplerate == SAMPLE_RATE, f"{name}: {info.samplerate} Hz, expected {SAMPLE_RATE}"
         assert info.duration > 0, f"{name}: empty audio"
         print(f"{name}: {path} | {info.samplerate} Hz | {info.duration:.2f}s")
-    print(f"voice={voice}; all samples verified at {SAMPLE_RATE} Hz")
+    print(f"voice={ascii(voice)}; all samples verified at {SAMPLE_RATE} Hz")
 
 
 if __name__ == "__main__":

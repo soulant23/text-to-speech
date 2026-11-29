@@ -28,8 +28,15 @@ def get_engine() -> Vieneu:
 
 
 def preset_voices() -> list[str]:
+    """Return voice IDs usable by ``infer`` (SDK yields ``(label, id)`` pairs)."""
     voices = get_engine().list_preset_voices()
-    return [item[0] if isinstance(item, (tuple, list)) else str(item) for item in voices]
+    result: list[str] = []
+    for item in voices:
+        if isinstance(item, (tuple, list)):
+            result.append(str(item[1] if len(item) > 1 else item[0]))
+        else:
+            result.append(str(item))
+    return result
 
 
 def default_voice(available: list[str] | None = None) -> str:
