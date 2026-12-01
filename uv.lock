@@ -1797,8 +1797,12 @@ name = "vietnamese-tts"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "requests" },
     { name = "vieneu" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "vieneu", specifier = "==3.8.5" }]
+requires-dist = [
+    { name = "requests", specifier = ">=2.31,<3" },
+    { name = "vieneu", specifier = "==3.8.5" },
+]
